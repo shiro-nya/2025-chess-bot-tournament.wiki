@@ -3,7 +3,7 @@
 | --- | --- |
 | `get_legal_moves() -> list[Move]` | Returns a list containing all legal moves on the board that its player could play. |
 | `is_white_turn() -> bool` | Returns true if it is white's turn. |
-| `chess_skip_turn() -> None` | Skips the current player's turn. You can't skip moves in the actual game, but this can be helpful for some search strategies. |
+| `skip_turn() -> None` | Skips the current player's turn. You can't skip moves in the actual game, but this can be helpful for some search strategies. |
 | `in_check() -> bool` | Returns true if the board position places its player in check. |
 | `in_checkmate() -> bool` | Returns true if the board position places its player in checkmate. |
 | `in_draw() -> bool` | Returns true if the board position is a draw, the 50 moves limit has been reached, or a threefold repetition has occurred. |
