@@ -39,6 +39,7 @@
 | `@classmethod get_elapsed_time_millis() -> int` | Returns the time that has passed since the start of the turn. |
 | `@classmethod get_index_from_bitboard(bitboard: BitBoard) -> int` | Returns a square index equivalent to the square indicated by the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a Move struct. |
 | `@classmethod get_bitboard_from_index(index: int) -> BitBoard` | Returns a bitboard equivalent to the square indicated by the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
+| `@classmethod get_opponent_move() -> Move` | Returns the most recent move made by the opponent. If no such move has been made (i.e. it is the first turn as white), this will return a move with all fields set to zero. |
 
 ## `class PieceType(Enum)`
 | Field | Description |
