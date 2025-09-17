@@ -14,6 +14,10 @@
 | `make_move(move: Move) -> None` | Plays the move on the board, updating the board state accordingly. |
 | `undo_move() -> None` | Reverts the last move made on the board. This can be called multiple times to revert a sequence of moves. It is an error to call this method if a move has not been made. |
 | `get_bitboard(color: PlayerColor, piece_type: PieceType) -> BitBoard` | Returns the `BitBoard` associated with the given player color and piece type. |
+| `get_piece_from_index(self, index: int) -> PieceType` | Returns the type of piece on the board square at the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
+| `get_piece_from_bitboard(self, bitboard: BitBoard) -> PieceType` | Returns the type of piece on the square set on the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a `Move`. |
+| `get_color_from_index(self, index: int) -> PlayerColor` | Returns the color of piece on the square at the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
+| `get_color_from_bitboard(self, bitboard: BitBoard) -> PieceType` | Returns the color of piece on the square set on the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a `Move`. |
 
 ## `class Move`
 | Field | Description |
@@ -33,6 +37,8 @@
 | `@classmethod get_time_millis() -> int` | Returns the remaining time for this bot, in milliseconds. |
 | `@classmethod get_opponent_time_millis() -> int` | Returns the remaining time for the opposing bot, in milliseconds. |
 | `@classmethod get_elapsed_time_millis() -> int` | Returns the time that has passed since the start of the turn. |
+| `@classmethod get_index_from_bitboard(bitboard: BitBoard) -> int` | Returns a square index equivalent to the square indicated by the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a Move struct. |
+| `@classmethod get_bitboard_from_index(index: int) -> BitBoard` | Returns a bitboard equivalent to the square indicated by the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
 
 ## `class PieceType(Enum)`
 | Field | Description |
