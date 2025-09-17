@@ -1,4 +1,4 @@
-## API functions
+## Global functions
 | Field | Description |
 | --- | --- |
 | `Board *chess_get_board()` | Returns the `Board` currently being played. Caller is responsible for freeing the returned board using `chess_free_board()`. |
@@ -22,6 +22,12 @@
 | `long chess_get_time_millis()` | Returns the remaining time for this bot, in milliseconds. |
 | `long chess_get_opponent_time_millis()` | Returns the remaining time for the opposing bot, in milliseconds. |
 | `long chess_get_elapsed_time_millis()` | Returns the time that has passed since the start of the turn. |
+| `PieceType chess_get_piece_from_index(Board *board, int index)` | Returns the type of piece on the board square at the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
+| `PieceType chess_get_piece_from_bitboard(Board *board, BitBoard bitboard)` | Returns the type of piece on the square set on the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a Move struct. |
+| `PlayerColor chess_get_color_from_index(Board *board, int index)` | Returns the color of piece on the square at the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
+| `PieceType chess_get_color_from_bitboard(Board *board, BitBoard bitboard)` | Returns the color of piece on the square set on the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a Move struct. |
+| `int chess_get_index_from_bitboard(BitBoard bitboard)` | Returns a square index equivalent to the square indicated by the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a Move struct. |
+| `BitBoard chess_get_bitboard_from_index(int index)` | Returns a bitboard equivalent to the square indicated by the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
 
 ## `typedef Move`
 | Field | Description |
