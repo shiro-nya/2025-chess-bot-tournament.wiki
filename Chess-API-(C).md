@@ -3,6 +3,7 @@
 | --- | --- |
 | `Board *chess_get_board()` | Returns the `Board` currently being played. Caller is responsible for freeing the returned board using `chess_free_board()`. |
 | `void chess_free_board(Board *board)` | Free function for Board objects. Releases memory in used by the board. |
+| `Board *chess_clone_board(Board *board)` | Returns a clone of the given board. The clone is not a deep clone, but uses reference counting to ensure reused shallow objects are not freed early. Caller must free the board with `free_board`. |
 | `Move *chess_get_legal_moves(Board *board, int *len_moves)` | Returns an array containing all legal moves on the board that its player could play. The array's length is stored in `len_moves`. Caller is responsible for freeing the array. |
 | `void chess_free_moves_array(Move *moves)` | Free function for Move arrays, such as the one returned from `get_legal_moves`. This is exactly identical to stdlib `free` under the hood and they can be used interchangeably, it mostly exists so people making bindings to this API don't need to depend on `stdlib.h`. |
 | `bool chess_is_white_turn(Board *board)` | Returns true if it is white's turn. |
@@ -16,7 +17,9 @@
 | `uint64_t chess_zobrist_key(Board *board)` | Returns a hash of the board. |
 | `void chess_make_move(Board *board, Move move)` | Plays the move on the board, updating the board state accordingly. |
 | `void chess_undo_move()` | Reverts the last move made on the board. This can be called multiple times to revert a sequence of moves. It is an error to call this method if a move has not been made. |
-| `BitBoard chess_get_bitboard(PlayerColor color, PieceType piece_type)` | Returns the `BitBoard` associated with the given player color and piece type. |
+| `BitBoard chess_get_bitboard(Board *board, PlayerColor color, PieceType piece_type)` | Returns the `BitBoard` associated with the given player color and piece type. |
+| `int chess_get_full_moves(Board *board)` | Returns the full move counter for the board. This number starts at 1, and increments each time black moves. |
+| `int chess_get_half_moves(Board *board)` | Returns the half move counter for the board. This number starts at 0, and increments each time black or white move. It resets to zero each time a pawn is moved or a capture occurs. |
 | `void chess_push(Move move)` | Submits the move to be played at the end of the turn. This method may be called multiple times during a turn, in which case the latest move submitted will be played at the end of the turn. |
 | `void chess_done()` | Ends the turn for this bot. The latest move submitted with `chess_push()` will be played. |
 | `long chess_get_time_millis()` | Returns the remaining time for this bot, in milliseconds. |
