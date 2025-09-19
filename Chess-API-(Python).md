@@ -18,6 +18,9 @@
 | `get_piece_from_bitboard(self, bitboard: BitBoard) -> PieceType` | Returns the type of piece on the square set on the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a `Move`. |
 | `get_color_from_index(self, index: int) -> PlayerColor` | Returns the color of piece on the square at the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
 | `get_color_from_bitboard(self, bitboard: BitBoard) -> PieceType` | Returns the color of piece on the square set on the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a `Move`. |
+| `clone(self) -> Board` | Returns a clone of the board. |
+| `get_full_moves(self) -> int` | Returns the number of full moves elapsed on the board. This value begins at 1, and increments each time black makes a move. |
+| `get_half_moves(self) -> int` | Returns the number of half moves elapsed on the board. This value begins at 0, increments each time either player makes a move, and resets to 0 upon pawn moves or captures. |
 
 ## `class Move`
 | Field | Description |
