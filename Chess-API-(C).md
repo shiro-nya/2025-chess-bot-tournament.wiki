@@ -7,6 +7,7 @@
 | `Move *chess_get_legal_moves(Board *board, int *len_moves)` | Returns an array containing all legal moves on the board that its player could play. The array's length is stored in `len_moves`. Caller is responsible for freeing the array. |
 | `void chess_free_moves_array(Move *moves)` | Free function for Move arrays, such as the one returned from `get_legal_moves`. This is exactly identical to stdlib `free` under the hood and they can be used interchangeably, it mostly exists so people making bindings to this API don't need to depend on `stdlib.h`. |
 | `bool chess_is_white_turn(Board *board)` | Returns true if it is white's turn. |
+| `bool chess_is_black_turn(Board *board)` | Returns true if it is black's turn. |
 | `void chess_skip_turn(Board *board)` | Skips the current player's turn. You can't skip moves in the actual game, but this can be helpful for some search strategies. |
 | `bool chess_in_check(Board *board)` | Returns true if the board position places its player in check. |
 | `bool chess_in_checkmate(Board *board)` | Returns true if the board position places its player in checkmate. |
