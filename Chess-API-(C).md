@@ -13,7 +13,7 @@
 | `bool chess_in_draw(Board *board)` | Returns true if the board position is a draw, the 50 moves limit has been reached, or a threefold repetition has occurred. |
 | `bool chess_can_castle_kingside(Board *board, PlayerColor color)` | Returns true if the player indicated by `color` has kingside castling rights. |
 | `bool chess_can_castle_queenside(Board *board, PlayerColor color)` | Returns true if the player indicated by `color` has queenside castling rights. |
-| `GameState chess_is_game_ended(Board *board)` | Returns a `GameState` indicating in which way the current board is the end of the game, or `GameState.GAME_NORMAL` if it hasn't. This is about the same cost as `chess_in_check` and similar methods. |
+| `GameState chess_get_game_state(Board *board)` | Returns a `GameState` indicating in which way the current board is the end of the game, or `GameState.GAME_NORMAL` if it hasn't. This is about the same cost as `chess_in_check` and similar methods. |
 | `uint64_t chess_zobrist_key(Board *board)` | Returns a hash of the board. |
 | `void chess_make_move(Board *board, Move move)` | Plays the move on the board, updating the board state accordingly. |
 | `void chess_undo_move()` | Reverts the last move made on the board. This can be called multiple times to revert a sequence of moves. It is an error to call this method if a move has not been made. |
