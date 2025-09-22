@@ -9,7 +9,7 @@
 | `in_draw() -> bool` | Returns true if the board position is a draw, the 50 moves limit has been reached, or a threefold repetition has occurred. |
 | `can_castle_kingside(color: PlayerColor) -> bool` | Returns true if the player indicated by `color` has kingside castling rights. |
 | `can_castle_queenside(color: PlayerColor) -> bool` | Returns true if the player indicated by `color` has queenside castling rights. |
-| `is_game_ended() -> GameState` | Returns a `GameState` indicating in which way the current board is the end of the game, or `GameState.GAME_NORMAL` if it hasn't. This is about the same cost as `in_check` and similar methods. |
+| `get_game_state() -> GameState` | Returns a `GameState` indicating in which way the current board is the end of the game, or `GameState.GAME_NORMAL` if it hasn't. This is about the same cost as `in_check` and similar methods. |
 | `zobrist_key() -> int` | Returns a hash of the current board. |
 | `make_move(move: Move) -> None` | Plays the move on the board, updating the board state accordingly. |
 | `undo_move() -> None` | Reverts the last move made on the board. This can be called multiple times to revert a sequence of moves. It is an error to call this method if a move has not been made. |
