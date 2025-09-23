@@ -23,9 +23,9 @@
 | `int chess_get_half_moves(Board *board)` | Returns the half move counter for the board. This number starts at 0, and increments each time black or white move. It resets to zero each time a pawn is moved or a capture occurs. |
 | `void chess_push(Move move)` | Submits the move to be played at the end of the turn. This method may be called multiple times during a turn, in which case the latest move submitted will be played at the end of the turn. |
 | `void chess_done()` | Ends the turn for this bot. The latest move submitted with `chess_push()` will be played. |
-| `long chess_get_time_millis()` | Returns the remaining time for this bot, in milliseconds. |
-| `long chess_get_opponent_time_millis()` | Returns the remaining time for the opposing bot, in milliseconds. |
-| `long chess_get_elapsed_time_millis()` | Returns the time that has passed since the start of the turn. |
+| `uint64_t chess_get_time_millis()` | Returns the remaining time for this bot, in milliseconds. |
+| `uint64_t chess_get_opponent_time_millis()` | Returns the remaining time for the opposing bot, in milliseconds. |
+| `uint64_t chess_get_elapsed_time_millis()` | Returns the time that has passed since the start of the turn. |
 | `PieceType chess_get_piece_from_index(Board *board, int index)` | Returns the type of piece on the board square at the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
 | `PieceType chess_get_piece_from_bitboard(Board *board, BitBoard bitboard)` | Returns the type of piece on the square set on the given bitboard. This function expects a bitboard with a single bit set, such as the kind you would get from a Move struct. |
 | `PlayerColor chess_get_color_from_index(Board *board, int index)` | Returns the color of piece on the square at the given index. Square index travels from 0 left-to-right, bottom-to-top from white's perspective. That is, index 0 is a1, index 7 is h1, index 63 is h8. |
